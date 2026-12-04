@@ -1,0 +1,166 @@
+CREATE TABLE IF NOT EXISTS admins (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS teams (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  position VARCHAR(100) NOT NULL,
+  description TEXT NULL,
+  image_url VARCHAR(500) NULL,
+  image_public_id VARCHAR(255) NULL,
+  facebook_url VARCHAR(500) NULL,
+  instagram_url VARCHAR(500) NULL,
+  linkedin_url VARCHAR(500) NULL,
+  twitter_url VARCHAR(500) NULL,
+  display_order INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_teams_order (display_order)
+);
+
+CREATE TABLE IF NOT EXISTS projects (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  slug VARCHAR(255) NOT NULL UNIQUE,
+  category VARCHAR(100) NOT NULL,
+  description TEXT NOT NULL,
+  image_url VARCHAR(500) NULL,
+  image_public_id VARCHAR(255) NULL,
+  project_url VARCHAR(500) NULL,
+  year SMALLINT UNSIGNED NULL,
+  is_featured TINYINT(1) NOT NULL DEFAULT 0,
+  display_order INT NOT NULL DEFAULT 0,
+  status ENUM('draft','published') NOT NULL DEFAULT 'draft',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_projects_public (status, display_order)
+);
+
+CREATE TABLE IF NOT EXISTS jobs (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  slug VARCHAR(255) NOT NULL UNIQUE,
+  level VARCHAR(50) NULL,
+  department VARCHAR(100) NOT NULL,
+  experience VARCHAR(100) NULL,
+  work_mode ENUM('onsite','remote','hybrid') NOT NULL DEFAULT 'onsite',
+  employment_type ENUM('full_time','part_time','internship','contract') NOT NULL DEFAULT 'full_time',
+  salary VARCHAR(100) NULL,
+  description TEXT NOT NULL,
+  requirements TEXT NULL,
+  responsibilities TEXT NULL,
+  deadline DATE NULL,
+  status ENUM('draft','published') NOT NULL DEFAULT 'draft',
+  is_open TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_jobs_public (status, is_open)
+);
+
+CREATE TABLE IF NOT EXISTS applications (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  job_id INT UNSIGNED NULL,
+  job_title VARCHAR(255) NOT NULL,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  phone VARCHAR(30) NOT NULL,
+  cover_letter TEXT NOT NULL,
+  resume_key VARCHAR(500) NULL,
+  resume_name VARCHAR(255) NULL,
+  status ENUM('new','reviewed','shortlisted','rejected','hired') NOT NULL DEFAULT 'new',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_applications_job FOREIGN KEY (job_id) REFERENCES jobs(id) ON DELETE SET NULL,
+  INDEX idx_applications_status (status, created_at)
+);
+
+CREATE TABLE IF NOT EXISTS contact_inquiries (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  message TEXT NOT NULL,
+  status ENUM('new','read','replied') NOT NULL DEFAULT 'new',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_inquiries_status (status, created_at)
+);
+
+CREATE TABLE IF NOT EXISTS reviews (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  client_name VARCHAR(100) NOT NULL,
+  client_role VARCHAR(150) NULL,
+  review_text TEXT NOT NULL,
+  rating TINYINT UNSIGNED NOT NULL DEFAULT 5,
+  image_url VARCHAR(500) NULL,
+  image_public_id VARCHAR(255) NULL,
+  display_order INT NOT NULL DEFAULT 0,
+  status ENUM('draft','published') NOT NULL DEFAULT 'draft',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT chk_reviews_rating CHECK (rating BETWEEN 1 AND 5),
+  INDEX idx_reviews_public (status, display_order)
+);
+
+CREATE TABLE IF NOT EXISTS partners (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  logo_url VARCHAR(500) NULL,
+  logo_public_id VARCHAR(255) NULL,
+  website_url VARCHAR(500) NULL,
+  display_order INT NOT NULL DEFAULT 0,
+  status ENUM('draft','published') NOT NULL DEFAULT 'published',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_partners_public (status, display_order)
+);
+
+CREATE TABLE IF NOT EXISTS blog_categories (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL UNIQUE,
+  slug VARCHAR(120) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS blog_tags (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL UNIQUE,
+  slug VARCHAR(120) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS blogs (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  slug VARCHAR(255) NOT NULL UNIQUE,
+  excerpt VARCHAR(500) NULL,
+  content LONGTEXT NOT NULL,
+  featured_image_url VARCHAR(500) NULL,
+  featured_image_public_id VARCHAR(255) NULL,
+  category_id INT UNSIGNED NULL,
+  author_name VARCHAR(100) NOT NULL,
+  status ENUM('draft','published') NOT NULL DEFAULT 'draft',
+  published_at DATETIME NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_blogs_category FOREIGN KEY (category_id) REFERENCES blog_categories(id) ON DELETE SET NULL,
+  INDEX idx_blogs_public (status, published_at)
+);
+
+CREATE TABLE IF NOT EXISTS blog_post_tags (
+  blog_id INT UNSIGNED NOT NULL,
+  tag_id INT UNSIGNED NOT NULL,
+  PRIMARY KEY (blog_id, tag_id),
+  CONSTRAINT fk_post_tags_blog FOREIGN KEY (blog_id) REFERENCES blogs(id) ON DELETE CASCADE,
+  CONSTRAINT fk_post_tags_tag FOREIGN KEY (tag_id) REFERENCES blog_tags(id) ON DELETE CASCADE
+);
+
+INSERT IGNORE INTO blog_categories (name, slug) VALUES
+  ('Web Development', 'web-development'),
+  ('Digital Marketing', 'digital-marketing'),
+  ('SEO', 'seo'),
+  ('UI/UX Design', 'ui-ux-design'),
+  ('Business Tips', 'business-tips');

@@ -1,0 +1,8 @@
+export const FOLDERS = {
+  team_members: "iconiqnp/team_members",
+  projects: "iconiqnp/projects",
+  resume: "iconiqnp/resume",
+  blogs: "iconiqnp/blogs",
+  reviews: "iconiqnp/reviews",
+  partners: "iconiqnp/partners",
+};

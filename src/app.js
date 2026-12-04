@@ -1,0 +1,37 @@
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import cookieParser from "cookie-parser";
+import authRoutes from "./routes/auth/auth.routes.js"
+import teamRoutes from "./routes/teams/team.routes.js"
+import jobRoutes, { publicRouter as publicJobRoutes } from "./routes/jobs/job.routes.js";
+import {notFound,errorHandler} from "./middleware/error.js"
+import projectRoutes, { publicRouter as publicProjectRoutes } from "./routes/projects/project.routes.js";
+
+const app = express();
+
+app.use(helmet());
+app.use(
+    cors({
+        origin:(process.env.CLIENT_URLS || "").split(","),
+        credentials:true,
+    })
+);
+
+app.use(express.json());
+app.use(cookieParser());
+
+app.use("/api/auth", authRoutes);
+
+app.use("/api/admin/teams", teamRoutes);
+
+app.use("/api/admin/projects",projectRoutes)
+app.use("/api/projects",publicProjectRoutes)
+
+app.use("/api/admin/jobs", jobRoutes);
+app.use("/api/jobs", publicJobRoutes);
+
+app.use(notFound)
+app.use(errorHandler)
+
+export default app
