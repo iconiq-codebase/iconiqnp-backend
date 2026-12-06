@@ -7,6 +7,8 @@ import teamRoutes from "./routes/teams/team.routes.js"
 import jobRoutes, { publicRouter as publicJobRoutes } from "./routes/jobs/job.routes.js";
 import {notFound,errorHandler} from "./middleware/error.js"
 import projectRoutes, { publicRouter as publicProjectRoutes } from "./routes/projects/project.routes.js";
+import uploadRoutes from "./routes/uploads/upload.routes.js"
+import applicationRoutes, { publicRouter as publicApplicationRoutes } from "./routes/applications/application.routes.js";
 
 const app = express();
 
@@ -30,6 +32,11 @@ app.use("/api/projects",publicProjectRoutes)
 
 app.use("/api/admin/jobs", jobRoutes);
 app.use("/api/jobs", publicJobRoutes);
+
+app.use("/api/admin/uploads", uploadRoutes)
+
+app.use("/api/admin/applications", applicationRoutes)
+app.use("/api/applications", publicApplicationRoutes)
 
 app.use(notFound)
 app.use(errorHandler)
