@@ -1,5 +1,5 @@
-import { FOLDERS } from "../../config/cloudinary/cloudinaryfolders";
-import { uploadBuffer } from "../../utils/cloudinaryupload";
+import { FOLDERS } from "../../config/cloudinary/cloudinaryfolders.js";
+import { uploadBuffer } from "../../utils/cloudinaryupload.js";
 
 const imageTypes = ["team_members","projects", "blogs", "reviews", "partners"]
 

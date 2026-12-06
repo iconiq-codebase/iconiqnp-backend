@@ -1,5 +1,5 @@
-import cloudinary from "../../config/cloudinary.js";
-import { FOLDERS } from "../../config/cloudinaryFolders.js";
+import cloudinary from "../../config/cloudinary/cloudinary.js";
+import { FOLDERS } from "../../config/cloudinary/cloudinaryfolders.js";
 import { pool } from "../../config/db.js";
 import { uploadBuffer } from "../../utils/cloudinaryUpload.js";
 import { parseId } from "../../utils/parseId.js";

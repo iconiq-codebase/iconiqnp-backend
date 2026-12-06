@@ -8,7 +8,7 @@ import {
   submitApplication,
 } from "../../controllers/applications/application.controller.js";
 import { requireAuth } from "../../middleware/auth.js";
-import { resumeUpload } from "../../middleware/resumeUpload.js";
+import { resumeUpload } from "../../middleware/uploads/resumeupload.js";
 import { validate } from "../../middleware/validate.js";
 import {
   applicationSchema,
