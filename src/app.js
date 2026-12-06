@@ -12,6 +12,8 @@ import applicationRoutes, { publicRouter as publicApplicationRoutes } from "./ro
 import inquiryRoutes, { publicRouter as publicInquiryRoutes } from "./routes/inquiries/inquiry.routes.js";
 import reviewRoutes, { publicRouter as publicReviewRoutes } from "./routes/reviews/review.routes.js";
 import partnerRoutes, { publicRouter as publicPartnerRoutes } from "./routes/partners/partner.routes.js";
+import categoryRoutes, { publicRouter as publicCategoryRoutes } from "./routes/blogs/category.routes.js";
+import tagRoutes, { publicRouter as publicTagRoutes } from "./routes/blogs/tag.routes.js";
 
 const app = express();
 
@@ -48,7 +50,13 @@ app.use("/api/admin/reviews", reviewRoutes);
 app.use("/api/reviews", publicReviewRoutes);
 
 app.use("/api/admin/partners", partnerRoutes);
-app.use("/api/partners", publicPartnerRoutes)
+app.use("/api/partners", publicPartnerRoutes);
+
+app.use("/api/admin/blog-categories", categoryRoutes);
+app.use("/api/blog-categories", publicCategoryRoutes);
+
+app.use("/api/admin/blog-tags", tagRoutes);
+app.use("/api/blog-tags", publicTagRoutes);
 
 app.use(notFound)
 app.use(errorHandler)
