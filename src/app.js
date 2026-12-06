@@ -11,6 +11,7 @@ import uploadRoutes from "./routes/uploads/upload.routes.js"
 import applicationRoutes, { publicRouter as publicApplicationRoutes } from "./routes/applications/application.routes.js";
 import inquiryRoutes, { publicRouter as publicInquiryRoutes } from "./routes/inquiries/inquiry.routes.js";
 import reviewRoutes, { publicRouter as publicReviewRoutes } from "./routes/reviews/review.routes.js";
+import partnerRoutes, { publicRouter as publicPartnerRoutes } from "./routes/partners/partner.routes.js";
 
 const app = express();
 
@@ -45,6 +46,9 @@ app.use("/api/inquiries", publicInquiryRoutes);
 
 app.use("/api/admin/reviews", reviewRoutes);
 app.use("/api/reviews", publicReviewRoutes);
+
+app.use("/api/admin/partners", partnerRoutes);
+app.use("/api/partners", publicPartnerRoutes)
 
 app.use(notFound)
 app.use(errorHandler)
