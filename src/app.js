@@ -14,6 +14,7 @@ import reviewRoutes, { publicRouter as publicReviewRoutes } from "./routes/revie
 import partnerRoutes, { publicRouter as publicPartnerRoutes } from "./routes/partners/partner.routes.js";
 import categoryRoutes, { publicRouter as publicCategoryRoutes } from "./routes/blogs/category.routes.js";
 import tagRoutes, { publicRouter as publicTagRoutes } from "./routes/blogs/tag.routes.js";
+import blogRoutes, { publicRouter as publicBlogRoutes } from "./routes/blogs/blog.routes.js";
 
 const app = express();
 
@@ -25,6 +26,7 @@ app.use(
     })
 );
 
+app.use("/api/admin/blogs", express.json({limit:"2mb"}))
 app.use(express.json());
 app.use(cookieParser());
 
@@ -57,6 +59,9 @@ app.use("/api/blog-categories", publicCategoryRoutes);
 
 app.use("/api/admin/blog-tags", tagRoutes);
 app.use("/api/blog-tags", publicTagRoutes);
+
+app.use("/api/admin/blogs", blogRoutes);
+app.use("/api/blogs", publicBlogRoutes);
 
 app.use(notFound)
 app.use(errorHandler)
