@@ -9,6 +9,7 @@ import {notFound,errorHandler} from "./middleware/error.js"
 import projectRoutes, { publicRouter as publicProjectRoutes } from "./routes/projects/project.routes.js";
 import uploadRoutes from "./routes/uploads/upload.routes.js"
 import applicationRoutes, { publicRouter as publicApplicationRoutes } from "./routes/applications/application.routes.js";
+import inquiryRoutes, { publicRouter as publicInquiryRoutes } from "./routes/inquiries/inquiry.routes.js";
 
 const app = express();
 
@@ -37,6 +38,9 @@ app.use("/api/admin/uploads", uploadRoutes)
 
 app.use("/api/admin/applications", applicationRoutes)
 app.use("/api/applications", publicApplicationRoutes)
+
+app.use("/api/admin/inquiries", inquiryRoutes);
+app.use("/api/inquiries", publicInquiryRoutes);
 
 app.use(notFound)
 app.use(errorHandler)
