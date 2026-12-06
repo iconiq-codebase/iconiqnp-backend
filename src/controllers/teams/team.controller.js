@@ -1,37 +1,36 @@
-import {pool} from "../../config/db.js";
+import { pool } from "../../config/db.js";
 
-function parseId(req,res){
-    const id = Number(req.params.id);
+function parseId(req, res) {
+  const id = Number(req.params.id);
 
-    if(!Number.isInteger(id) || id < 1){
-        res.status(400).json({message:"Invalid id"})
-        return null;
-    }
+  if (!Number.isInteger(id) || id < 1) {
+    res.status(400).json({ message: "Invalid id" });
+    return null;
+  }
 
-    return id;
+  return id;
 }
 
-//find one team member using their ID
-async function findMember(id){
-    const [rows] = await pool.query("SELECT * FROM teams WHERE id = ?",[id]);
-    return rows[0]
+async function findMember(id) {
+  const [rows] = await pool.query("SELECT * FROM teams WHERE id = ?", [id]);
+  return rows[0];
 }
 
-export async function listMembers(req,res){
-    const [rows] = await pool.query(
-        "SELECT * FROM teams ORDER BY display_order ASC, id ASC"
-    )
-    res.json({members:rows})
+export async function listMembers(req, res) {
+  const [rows] = await pool.query(
+    "SELECT * FROM teams ORDER BY display_order ASC, id ASC"
+  );
+  res.json({ members: rows });
 }
 
-export async function getMember(req,res){
-    const id = parseId(req,res);
-    if(!id) return;
+export async function getMember(req, res) {
+  const id = parseId(req, res);
+  if (!id) return;
 
-    const member = await findMember(id);
-    if(!member) return res.return(404).json({message:"Team member not found"})
+  const member = await findMember(id);
+  if (!member) return res.status(404).json({ message: "Team member not found" });
 
-    res.json({member});
+  res.json({ member });
 }
 
 export async function createMember(req, res) {
@@ -91,16 +90,16 @@ export async function updateMember(req, res) {
   );
 
   const member = await findMember(id);
-  res.json({member});
+  res.json({ member });
 }
 
-export async function deleteMember(req,res){
-    const id = parseId(req,res);
-    if(!id) return;
+export async function deleteMember(req, res) {
+  const id = parseId(req, res);
+  if (!id) return;
 
-    const existing = await findMember(id);
-    if(!existing) return res.status(404).json({message:"Team member not found"})
+  const existing = await findMember(id);
+  if (!existing) return res.status(404).json({ message: "Team member not found" });
 
-    await pool.query("DELETE FROM teams where id = ?",[id]);
-    res.json({message:"Team member deleted"})
+  await pool.query("DELETE FROM teams WHERE id = ?", [id]);
+  res.json({ message: "Team member deleted" });
 }

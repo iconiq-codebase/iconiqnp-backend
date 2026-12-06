@@ -10,6 +10,7 @@ import projectRoutes, { publicRouter as publicProjectRoutes } from "./routes/pro
 import uploadRoutes from "./routes/uploads/upload.routes.js"
 import applicationRoutes, { publicRouter as publicApplicationRoutes } from "./routes/applications/application.routes.js";
 import inquiryRoutes, { publicRouter as publicInquiryRoutes } from "./routes/inquiries/inquiry.routes.js";
+import reviewRoutes, { publicRouter as publicReviewRoutes } from "./routes/reviews/review.routes.js";
 
 const app = express();
 
@@ -41,6 +42,9 @@ app.use("/api/applications", publicApplicationRoutes)
 
 app.use("/api/admin/inquiries", inquiryRoutes);
 app.use("/api/inquiries", publicInquiryRoutes);
+
+app.use("/api/admin/reviews", reviewRoutes);
+app.use("/api/reviews", publicReviewRoutes);
 
 app.use(notFound)
 app.use(errorHandler)
