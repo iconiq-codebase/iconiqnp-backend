@@ -1,3 +1,5 @@
+import cloudinary from "../config/cloudinary/cloudinary.js";
+
 export function uploadBuffer(buffer,folder,options = {}){
     return new Promise((resolve,reject) => {
         const stream = cloudinary.uploader.upload_stream(
