@@ -1,7 +1,7 @@
 import { FOLDERS } from "../../config/cloudinary/cloudinaryfolders.js";
 import { uploadBuffer } from "../../utils/cloudinaryupload.js";
 
-const imageTypes = ["team_members","projects", "blogs", "reviews", "partners"]
+const imageTypes = ["team_members","projects", "blogs", "reviews", "partners", "popups"]
 
 export async function uploadImage(req,res,next){
     if(!req.file){

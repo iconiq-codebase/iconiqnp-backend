@@ -15,6 +15,7 @@ import partnerRoutes, { publicRouter as publicPartnerRoutes } from "./routes/par
 import categoryRoutes, { publicRouter as publicCategoryRoutes } from "./routes/blogs/category.routes.js";
 import tagRoutes, { publicRouter as publicTagRoutes } from "./routes/blogs/tag.routes.js";
 import blogRoutes, { publicRouter as publicBlogRoutes } from "./routes/blogs/blog.routes.js";
+import popupRoutes, { publicRouter as publicPopupRoutes } from "./routes/popups/popup.routes.js";
 
 const app = express();
 
@@ -62,6 +63,9 @@ app.use("/api/blog-tags", publicTagRoutes);
 
 app.use("/api/admin/blogs", blogRoutes);
 app.use("/api/blogs", publicBlogRoutes);
+
+app.use("/api/admin/popups", popupRoutes);
+app.use("/api/popups", publicPopupRoutes);
 
 app.use(notFound)
 app.use(errorHandler)

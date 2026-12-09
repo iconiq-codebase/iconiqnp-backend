@@ -5,4 +5,5 @@ export const FOLDERS = {
   blogs: "iconiqnp/blogs",
   reviews: "iconiqnp/reviews",
   partners: "iconiqnp/partners",
+  popups: "iconiqnp/popups",
 };

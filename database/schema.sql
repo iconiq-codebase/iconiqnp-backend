@@ -164,3 +164,22 @@ INSERT IGNORE INTO blog_categories (name, slug) VALUES
   ('SEO', 'seo'),
   ('UI/UX Design', 'ui-ux-design'),
   ('Business Tips', 'business-tips');
+
+CREATE TABLE IF NOT EXISTS popup_settings(
+  id TINYINT UNSIGNED PRIMARY KEY,
+  is_active TINYINT(1) NOT NULL DEFAULT 0,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS popup_slides(
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  image_url VARCHAR(500) NOT NULL,
+  image_public_id VARCHAR(255) NOT NULL,
+  link_url VARCHAR(500) NULL,
+  display_order INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_popup_slides_order (display_order)
+);
+
+INSERT IGNORE INTO popup_settings (id,is_active) VALUES (1,0);
