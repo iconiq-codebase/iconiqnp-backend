@@ -1,14 +1,42 @@
 import cloudinary from "../../config/cloudinary/cloudinary.js";
 import { pool } from "../../config/db.js";
 
+function todayInNepal() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kathmandu" }).format(new Date());
+}
+
+function getStatus(startDate, endDate, slideCount) {
+  if (!startDate || !endDate || slideCount === 0) return "off";
+
+  const today = todayInNepal();
+
+  if (today < startDate) return "scheduled";
+  if (today > endDate) return "ended";
+  return "live";
+}
+
 async function loadPopup() {
-  const [settings] = await pool.query("SELECT is_active FROM popup_settings WHERE id = 1");
+  const [settings] = await pool.query(
+    `SELECT DATE_FORMAT(start_date, '%Y-%m-%d') AS start_date,
+            DATE_FORMAT(end_date, '%Y-%m-%d') AS end_date
+     FROM popup_settings
+     WHERE id = 1`
+  );
   const [slides] = await pool.query(
     `SELECT id, image_url, image_public_id, link_url, display_order
      FROM popup_slides
      ORDER BY display_order ASC, id ASC`
   );
-  return { is_active: Boolean(settings[0]?.is_active), slides };
+
+  const startDate = settings[0]?.start_date ?? null;
+  const endDate = settings[0]?.end_date ?? null;
+
+  return {
+    start_date: startDate,
+    end_date: endDate,
+    status: getStatus(startDate, endDate, slides.length),
+    slides,
+  };
 }
 
 export async function getPopup(req, res) {
@@ -18,7 +46,7 @@ export async function getPopup(req, res) {
 export async function getPublicPopup(req, res) {
   const popup = await loadPopup();
 
-  if (!popup.is_active || popup.slides.length === 0) {
+  if (popup.status !== "live") {
     return res.json({ popup: null });
   }
 
@@ -34,7 +62,7 @@ export async function getPublicPopup(req, res) {
 }
 
 export async function savePopup(req, res) {
-  const { is_active, slides } = req.body;
+  const { start_date, end_date, slides } = req.body;
 
   const [previous] = await pool.query("SELECT image_public_id FROM popup_slides");
 
@@ -42,9 +70,10 @@ export async function savePopup(req, res) {
 
   try {
     await connection.beginTransaction();
-    await connection.query("UPDATE popup_settings SET is_active = ? WHERE id = 1", [
-      is_active ? 1 : 0,
-    ]);
+    await connection.query(
+      "UPDATE popup_settings SET start_date = ?, end_date = ? WHERE id = 1",
+      [start_date, end_date]
+    );
     await connection.query("DELETE FROM popup_slides");
 
     for (const [index, slide] of slides.entries()) {
@@ -74,26 +103,6 @@ export async function savePopup(req, res) {
           .catch(() => {})
       )
   );
-
-  res.json({ popup: await loadPopup() });
-}
-
-export async function setPopupStatus(req, res) {
-  const { is_active } = req.body;
-
-  if (is_active) {
-    const [rows] = await pool.query("SELECT COUNT(*) AS total FROM popup_slides");
-
-    if (rows[0].total === 0) {
-      return res
-        .status(400)
-        .json({ message: "Add at least one slide before turning the popup on" });
-    }
-  }
-
-  await pool.query("UPDATE popup_settings SET is_active = ? WHERE id = 1", [
-    is_active ? 1 : 0,
-  ]);
 
   res.json({ popup: await loadPopup() });
 }
