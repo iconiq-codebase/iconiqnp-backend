@@ -167,7 +167,8 @@ INSERT IGNORE INTO blog_categories (name, slug) VALUES
 
 CREATE TABLE IF NOT EXISTS popup_settings(
   id TINYINT UNSIGNED PRIMARY KEY,
-  is_active TINYINT(1) NOT NULL DEFAULT 0,
+  start_date DATE NULL,
+  end_date DATE NULL,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
@@ -182,4 +183,4 @@ CREATE TABLE IF NOT EXISTS popup_slides(
   INDEX idx_popup_slides_order (display_order)
 );
 
-INSERT IGNORE INTO popup_settings (id,is_active) VALUES (1,0);
+INSERT IGNORE INTO popup_settings (id) VALUES (1);
