@@ -1,7 +1,9 @@
 import cloudinary from "../../config/cloudinary/cloudinary.js";
 import { FOLDERS } from "../../config/cloudinary/cloudinaryfolders.js";
 import { pool } from "../../config/db.js";
+import { buildApplicationEmail } from "../../utils/applicationEmails.js";
 import { uploadBuffer } from "../../utils/cloudinaryUpload.js";
+import { sendMail } from "../../utils/mailer.js";
 import { parseId } from "../../utils/parseId.js";
 
 const statuses = ["new", "reviewed", "shortlisted", "rejected", "hired"];
@@ -118,10 +120,28 @@ export async function setApplicationStatus(req, res) {
   const existing = await findApplication(id);
   if (!existing) return res.status(404).json({ message: "Application not found" });
 
-  await pool.query("UPDATE applications SET status = ? WHERE id = ?", [req.body.status, id]);
+  const { status } = req.body;
+
+  const [result] = await pool.query(
+    "UPDATE applications SET status = ? WHERE id = ? AND status <> ?",
+    [status, id, status]
+  );
 
   const application = await findApplication(id);
-  res.json({ application });
+  const email = result.affectedRows ? buildApplicationEmail(application, status) : null;
+  let emailSent = null;
+
+  if (email) {
+    try {
+      await sendMail(email);
+      emailSent = true;
+    } catch (error) {
+      console.error(error);
+      emailSent = false;
+    }
+  }
+
+  res.json({ application, emailSent });
 }
 
 export async function getResumeUrl(req, res) {
