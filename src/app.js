@@ -74,4 +74,4 @@ app.use("/api/popups", publicPopupRoutes);
 app.use(notFound)
 app.use(errorHandler)
 
-export default app();
+export default app;
