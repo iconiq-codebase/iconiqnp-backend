@@ -6,6 +6,18 @@ async function findReview(id) {
   return rows[0];
 }
 
+export async function submitReview(req, res) {
+  const d = req.body;
+
+  await pool.query(
+    `INSERT INTO reviews (client_name, client_role, review_text, rating, status)
+     VALUES (?, ?, ?, ?, 'draft')`,
+    [d.client_name, d.client_role, d.review_text, d.rating]
+  );
+
+  res.status(201).json({ message: "Thank you, your review was submitted for approval" });
+}
+
 export async function listReviews(req, res) {
   const [rows] = await pool.query(
     "SELECT * FROM reviews ORDER BY display_order ASC, id ASC"

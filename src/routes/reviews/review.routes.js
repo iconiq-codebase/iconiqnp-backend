@@ -1,4 +1,5 @@
 import { Router } from "express";
+import rateLimit from "express-rate-limit";
 import {
   createReview,
   deleteReview,
@@ -6,15 +7,27 @@ import {
   listPublicReviews,
   listReviews,
   setReviewStatus,
+  submitReview,
   updateReview,
 } from "../../controllers/reviews/review.controller.js";
 import { requireAuth } from "../../middleware/auth.js";
 import { validate } from "../../middleware/validate.js";
-import { reviewSchema, reviewStatusSchema } from "../../validators/reviews/review.validator.js";
+import {
+  publicReviewSchema,
+  reviewSchema,
+  reviewStatusSchema,
+} from "../../validators/reviews/review.validator.js";
+
+const submitLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 5,
+  message: { message: "Too many submissions, try again later" },
+});
 
 export const publicRouter = Router();
 
 publicRouter.get("/", listPublicReviews);
+publicRouter.post("/", submitLimiter, validate(publicReviewSchema), submitReview);
 
 const router = Router();
 

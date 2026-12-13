@@ -33,6 +33,13 @@ export const reviewSchema = z.object({
   status: z.enum(["draft", "published"]).default("draft"),
 });
 
+export const publicReviewSchema = reviewSchema.pick({
+  client_name: true,
+  client_role: true,
+  review_text: true,
+  rating: true,
+});
+
 export const reviewStatusSchema = z.object({
   status: z.enum(["draft", "published"]),
 });
