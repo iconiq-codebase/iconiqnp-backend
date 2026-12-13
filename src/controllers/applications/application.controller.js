@@ -1,7 +1,7 @@
 import cloudinary from "../../config/cloudinary/cloudinary.js";
 import { FOLDERS } from "../../config/cloudinary/cloudinaryfolders.js";
 import { pool } from "../../config/db.js";
-import { buildApplicationEmail } from "../../utils/applicationEmails.js";
+import { buildApplicationEmail } from "../../utils/applicationemails.js";
 import { uploadBuffer } from "../../utils/cloudinaryUpload.js";
 import { sendMail } from "../../utils/mailer.js";
 import { parseId } from "../../utils/parseId.js";
