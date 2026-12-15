@@ -184,4 +184,33 @@ CREATE TABLE IF NOT EXISTS popup_slides(
   INDEX idx_popup_slides_order (display_order)
 );
 
+CREATE TABLE IF NOT EXISTS services (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(120) NOT NULL UNIQUE,
+  title VARCHAR(150) NOT NULL,
+  category ENUM('build', 'grow', 'create') NOT NULL,
+  short_description VARCHAR(500) NOT NULL,
+  chips JSON NOT NULL,
+  footer_line VARCHAR(255) NULL,
+  icon_key VARCHAR(50) NULL,
+  icon_url VARCHAR(500) NULL,
+  icon_public_id VARCHAR(255) NULL,
+  image_url VARCHAR(500) NULL,
+  image_public_id VARCHAR(255) NULL,
+  hero_image_url VARCHAR(500) NULL,
+  hero_image_public_id VARCHAR(255) NULL,
+  hero JSON NOT NULL,
+  overview JSON NOT NULL,
+  problems JSON NOT NULL,
+  features JSON NOT NULL,
+  tools JSON NOT NULL,
+  plans JSON NOT NULL,
+  industries JSON NOT NULL,
+  faqs JSON NOT NULL,
+  display_order INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_services_order (display_order)
+);
+
 INSERT IGNORE INTO popup_settings (id) VALUES (1);
