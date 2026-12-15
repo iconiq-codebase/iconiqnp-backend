@@ -13,7 +13,7 @@ export async function sendMail({ to, subject, text, html, attachments }) {
       html,
       attachments,
     }),
-    signal: AbortSignal.timeout(10000),
+    signal: AbortSignal.timeout(attachments ? 60000 : 10000),
   });
 
   if (!response.ok) {
