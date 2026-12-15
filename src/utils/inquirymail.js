@@ -1,7 +1,7 @@
-import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import { sendMail } from "./mailer.js";
 
-const pdfPath = new URL("../assets/iconiq-services.pdf", import.meta.url);
+const pdfPath = fileURLToPath(new URL("../assets/iconiq-services.pdf", import.meta.url));
 
 const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 
@@ -33,13 +33,12 @@ info@iconiqnp.com
     </div>
   `;
 
-  const pdf = await readFile(pdfPath);
-
   await sendMail({
     to: email,
     subject: "Thank you for contacting Iconiq NP",
     text,
     html,
-    attachments: [{ filename: "Iconiq-Services.pdf", content: pdf.toString("base64") }],
+    attachmentPath: pdfPath,
+    attachmentName: "Iconiq-Services.pdf",
   });
 }

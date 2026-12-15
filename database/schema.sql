@@ -213,4 +213,19 @@ CREATE TABLE IF NOT EXISTS services (
   INDEX idx_services_order (display_order)
 );
 
+CREATE TABLE IF NOT EXISTS mail_queue (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  to_email VARCHAR(255) NOT NULL,
+  subject VARCHAR(255) NOT NULL,
+  text_body TEXT NULL,
+  html_body MEDIUMTEXT NULL,
+  attachment_path VARCHAR(500) NULL,
+  attachment_name VARCHAR(255) NULL,
+  attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  status ENUM('pending','sent','failed') NOT NULL DEFAULT 'pending',
+  send_at DATETIME NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_mail_queue_due (status, send_at)
+);
+
 INSERT IGNORE INTO popup_settings (id) VALUES (1);

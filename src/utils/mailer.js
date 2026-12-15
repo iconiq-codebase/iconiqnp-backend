@@ -1,4 +1,6 @@
-export async function sendMail({ to, subject, text, html, attachments }) {
+import { pool } from "../config/db.js";
+
+export async function deliverMail({ to, subject, text, html, attachments }) {
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -19,4 +21,13 @@ export async function sendMail({ to, subject, text, html, attachments }) {
   if (!response.ok) {
     throw new Error(`Resend error ${response.status}: ${await response.text()}`);
   }
+}
+
+export async function sendMail({ to, subject, text, html, attachmentPath, attachmentName }) {
+  await pool.query(
+    `INSERT INTO mail_queue
+      (to_email, subject, text_body, html_body, attachment_path, attachment_name, send_at)
+     VALUES (?, ?, ?, ?, ?, ?, DATE_ADD(NOW(), INTERVAL 1 HOUR))`,
+    [to, subject, text ?? null, html ?? null, attachmentPath ?? null, attachmentName ?? null]
+  );
 }
