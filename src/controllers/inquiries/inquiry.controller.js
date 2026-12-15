@@ -1,5 +1,6 @@
 import { pool } from "../../config/db.js";
 import { parseId } from "../../utils/parseId.js";
+import { sendInquiryMail } from "../../utils/inquiryMail.js";
 
 const statuses = ["new", "read", "replied"];
 
@@ -17,6 +18,12 @@ export async function submitInquiry(req, res) {
   );
 
   res.status(201).json({ message: "Message sent" });
+
+  try {
+    await sendInquiryMail(d);
+  } catch (error) {
+    console.error("Inquiry email failed:", error.message);
+  }
 }
 
 export async function listInquiries(req, res) {
