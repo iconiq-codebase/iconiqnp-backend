@@ -1,4 +1,4 @@
-export async function sendMail({ to, subject, text }) {
+export async function sendMail({ to, subject, text, html, attachments }) {
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -10,6 +10,8 @@ export async function sendMail({ to, subject, text }) {
       to,
       subject,
       text,
+      html,
+      attachments,
     }),
     signal: AbortSignal.timeout(10000),
   });
