@@ -38,12 +38,13 @@ export async function createMember(req, res) {
 
   const [result] = await pool.query(
     `INSERT INTO teams
-      (name, position, description, image_url, image_public_id,
+      (name, position, email, description, image_url, image_public_id,
        facebook_url, instagram_url, linkedin_url, twitter_url, display_order)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       d.name,
       d.position,
+      d.email,
       d.description,
       d.image_url,
       d.image_public_id,
@@ -70,13 +71,14 @@ export async function updateMember(req, res) {
 
   await pool.query(
     `UPDATE teams SET
-      name = ?, position = ?, description = ?, image_url = ?, image_public_id = ?,
+      name = ?, position = ?, email = ?, description = ?, image_url = ?, image_public_id = ?,
       facebook_url = ?, instagram_url = ?, linkedin_url = ?, twitter_url = ?,
       display_order = ?
      WHERE id = ?`,
     [
       d.name,
       d.position,
+      d.email,
       d.description,
       d.image_url,
       d.image_public_id,

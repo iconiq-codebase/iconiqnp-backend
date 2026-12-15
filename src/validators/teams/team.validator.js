@@ -12,9 +12,15 @@ const optionalUrl = z
   .optional()
   .transform((value) => value || null);
 
+const optionalEmail = z
+  .union([z.string().trim().toLowerCase().email().max(255), z.literal(""), z.null()])
+  .optional()
+  .transform((value) => value || null);
+
 export const teamSchema = z.object({
   name: z.string().trim().min(1).max(100),
   position: z.string().trim().min(1).max(100),
+  email: optionalEmail,
   description: z
     .string()
     .trim()
