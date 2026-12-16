@@ -3,7 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import authRoutes from "./routes/auth/auth.routes.js";
-import teamRoutes from "./routes/teams/team.routes.js";
+import teamRoutes, { publicRouter as publicTeamRoutes } from "./routes/teams/team.routes.js";
 import jobRoutes, { publicRouter as publicJobRoutes } from "./routes/jobs/job.routes.js";
 import { notFound, errorHandler } from "./middleware/error.js";
 import projectRoutes, { publicRouter as publicProjectRoutes } from "./routes/projects/project.routes.js";
@@ -18,10 +18,6 @@ import blogRoutes, { publicRouter as publicBlogRoutes } from "./routes/blogs/blo
 import popupRoutes, { publicRouter as publicPopupRoutes } from "./routes/popups/popup.routes.js";
 import serviceRoutes, { publicRouter as publicServiceRoutes } from "./routes/services/service.routes.js";
 import usersRoutes from "./routes/users/users.routes.js";
-import { createRequire } from 'module';
-
-var require = createRequire(import.meta.url);
-var module = { exports: {} };
 
 const app = express();
 
@@ -40,6 +36,7 @@ app.use(cookieParser());
 app.use("/api/auth", authRoutes);
 
 app.use("/api/admin/teams", teamRoutes);
+app.use("/api/teams", publicTeamRoutes);
 
 app.use("/api/admin/projects", projectRoutes);
 app.use("/api/projects", publicProjectRoutes);
@@ -76,7 +73,7 @@ app.use("/api/popups", publicPopupRoutes);
 app.use("/api/admin/services", serviceRoutes);
 app.use("/api/services", publicServiceRoutes);
 
-app.use("/api/admin/users", usersRoutes)
+app.use("/api/admin/users", usersRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

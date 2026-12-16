@@ -16,6 +16,16 @@ async function findMember(id) {
   return rows[0];
 }
 
+export async function listPublicMembers(req, res) {
+  const [rows] = await pool.query(
+    `SELECT id, name, position, email, description, image_url,
+      facebook_url, instagram_url, linkedin_url, twitter_url
+     FROM teams
+     ORDER BY display_order ASC, id ASC`
+  );
+  res.json({ members: rows });
+}
+
 export async function listMembers(req, res) {
   const [rows] = await pool.query(
     "SELECT * FROM teams ORDER BY display_order ASC, id ASC"

@@ -4,6 +4,7 @@ import {
   deleteMember,
   getMember,
   listMembers,
+  listPublicMembers,
   updateMember,
 } from "../../controllers/teams/team.controller.js";
 import { requireAuth, requirePermission } from "../../middleware/auth.js";
@@ -19,5 +20,9 @@ router.get("/:id", getMember);
 router.post("/", validate(teamSchema), createMember);
 router.put("/:id", validate(teamSchema), updateMember);
 router.delete("/:id", deleteMember);
+
+export const publicRouter = Router();
+
+publicRouter.get("/", listPublicMembers);
 
 export default router;
