@@ -8,7 +8,7 @@ import {
   setPartnerStatus,
   updatePartner,
 } from "../../controllers/partners/partner.controller.js";
-import { requireAuth } from "../../middleware/auth.js";
+import { requireAuth, requirePermission } from "../../middleware/auth.js";
 import { validate } from "../../middleware/validate.js";
 import { partnerSchema, partnerStatusSchema } from "../../validators/partners/partner.validator.js";
 
@@ -18,7 +18,7 @@ publicRouter.get("/", listPublicPartners);
 
 const router = Router();
 
-router.use(requireAuth);
+router.use(requireAuth, requirePermission("partners"));
 
 router.get("/", listPartners);
 router.get("/:id", getPartner);

@@ -10,7 +10,7 @@ import {
   submitReview,
   updateReview,
 } from "../../controllers/reviews/review.controller.js";
-import { requireAuth } from "../../middleware/auth.js";
+import { requireAuth, requirePermission } from "../../middleware/auth.js";
 import { validate } from "../../middleware/validate.js";
 import {
   publicReviewSchema,
@@ -31,7 +31,7 @@ publicRouter.post("/", submitLimiter, validate(publicReviewSchema), submitReview
 
 const router = Router();
 
-router.use(requireAuth);
+router.use(requireAuth, requirePermission("reviews"));
 
 router.get("/", listReviews);
 router.get("/:id", getReview);

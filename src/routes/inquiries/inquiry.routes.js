@@ -7,7 +7,7 @@ import {
   setInquiryStatus,
   submitInquiry,
 } from "../../controllers/inquiries/inquiry.controller.js";
-import { requireAuth } from "../../middleware/auth.js";
+import { requireAuth, requirePermission } from "../../middleware/auth.js";
 import { validate } from "../../middleware/validate.js";
 import { inquirySchema, inquiryStatusSchema } from "../../validators/inquiries/inquiry.validator.js";
 
@@ -23,7 +23,7 @@ publicRouter.post("/", submitLimiter, validate(inquirySchema), submitInquiry);
 
 const router = Router();
 
-router.use(requireAuth);
+router.use(requireAuth, requirePermission("inquiries"));
 
 router.get("/", listInquiries);
 router.get("/:id", getInquiry);

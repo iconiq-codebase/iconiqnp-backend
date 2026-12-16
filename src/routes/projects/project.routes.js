@@ -8,7 +8,7 @@ import {
   setProjectStatus,
   updateProject,
 } from "../../controllers/projects/project.controller.js";
-import { requireAuth } from "../../middleware/auth.js";
+import { requireAuth, requirePermission } from "../../middleware/auth.js";
 import { validate } from "../../middleware/validate.js";
 import { projectSchema, statusSchema } from "../../validators/projects/project.validator.js";
 
@@ -18,7 +18,7 @@ publicRouter.get("/", listPublicProjects);
 
 const router = Router();
 
-router.use(requireAuth);
+router.use(requireAuth, requirePermission("projects"));
 
 router.get("/", listProjects);
 router.get("/:id", getProject);

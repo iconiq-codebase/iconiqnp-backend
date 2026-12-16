@@ -8,7 +8,7 @@ import {
   listServices,
   updateService,
 } from "../../controllers/services/service.controller.js";
-import { requireAuth } from "../../middleware/auth.js";
+import { requireAuth, requirePermission } from "../../middleware/auth.js";
 import { validate } from "../../middleware/validate.js";
 import { serviceSchema } from "../../validators/services/service.validator.js";
 
@@ -19,7 +19,7 @@ publicRouter.get("/:slug", getPublicService);
 
 const router = Router();
 
-router.use(requireAuth);
+router.use(requireAuth, requirePermission("services"));
 
 router.get("/", listServices);
 router.get("/:id", getService);

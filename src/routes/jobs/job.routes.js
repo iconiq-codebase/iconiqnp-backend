@@ -9,7 +9,7 @@ import {
   setJobStatus,
   updateJob,
 } from "../../controllers/jobs/job.controller.js";
-import { requireAuth } from "../../middleware/auth.js";
+import { requireAuth, requirePermission } from "../../middleware/auth.js";
 import { validate } from "../../middleware/validate.js";
 import { jobOpenSchema, jobSchema, jobStatusSchema } from "../../validators/jobs/job.validator.js";
 
@@ -19,7 +19,7 @@ publicRouter.get("/", listPublicJobs);
 
 const router = Router();
 
-router.use(requireAuth);
+router.use(requireAuth, requirePermission("careers"));
 
 router.get("/", listJobs);
 router.get("/:id", getJob);

@@ -4,7 +4,7 @@ import {
   getPublicPopup,
   savePopup,
 } from "../../controllers/popups/popup.controller.js";
-import { requireAuth } from "../../middleware/auth.js";
+import { requireAuth, requirePermission } from "../../middleware/auth.js";
 import { validate } from "../../middleware/validate.js";
 import { popupSchema } from "../../validators/popups/popup.validator.js";
 
@@ -14,7 +14,7 @@ publicRouter.get("/", getPublicPopup);
 
 const router = Router();
 
-router.use(requireAuth);
+router.use(requireAuth, requirePermission("popups"));
 
 router.get("/", getPopup);
 router.put("/", validate(popupSchema), savePopup);
