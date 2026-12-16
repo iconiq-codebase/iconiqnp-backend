@@ -12,17 +12,15 @@ if(!ADMIN_NAME || !ADMIN_EMAIL || !ADMIN_PASSWORD) {
 const [rows] = await pool.query("SELECT id FROM admins WHERE email = ?", [ADMIN_EMAIL])
 
 if (rows.length > 0){
-    console.log("Admin already exists");
-    await pool.end();
-    process.exit(0);
+    await pool.query("UPDATE admins SET is_super = 1 WHERE id = ?", [rows[0].id])
+    console.log("Existing admin set as super admin.");
+} else {
+    const passwordHash = await bcrypt.hash(ADMIN_PASSWORD,12);
+    await pool.query(
+        "INSERT INTO admins (name,email,password_hash,is_super) VALUES (?,?,?,1)",
+        [ADMIN_NAME,ADMIN_EMAIL,passwordHash]
+    )
+    console.log("Super admin created.");
 }
 
-const passwordHash = await bcrypt.hash(ADMIN_PASSWORD,12);
-
-await pool.query(
-    "INSERT INTO admins (name,email,password_hash) VALUES (?,?,?)",
-    [ADMIN_NAME,ADMIN_EMAIL,passwordHash]
-)
-
-console.log("Admin created.");
 await pool.end();
