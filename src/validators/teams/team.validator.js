@@ -40,3 +40,8 @@ export const teamSchema = z.object({
   twitter_url: optionalUrl,
   display_order: z.coerce.number().int().min(0).default(0),
 });
+
+export const groupPhotoSchema = z.object({
+  image_url: httpUrl,
+  image_public_id: z.string().trim().min(1).max(255),
+});
