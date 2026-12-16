@@ -7,7 +7,7 @@ import {
   listPublicCategories,
   updateCategory,
 } from "../../controllers/blogs/category.controller.js";
-import { requireAuth } from "../../middleware/auth.js";
+import { requireAuth, requirePermission } from "../../middleware/auth.js";
 import { validate } from "../../middleware/validate.js";
 import { categorySchema } from "../../validators/blogs/category.validator.js";
 
@@ -17,7 +17,7 @@ publicRouter.get("/", listPublicCategories);
 
 const router = Router();
 
-router.use(requireAuth);
+router.use(requireAuth, requirePermission("blogs"));
 
 router.get("/", listCategories);
 router.get("/:id", getCategory);

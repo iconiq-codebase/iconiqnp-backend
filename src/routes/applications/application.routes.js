@@ -7,7 +7,7 @@ import {
   setApplicationStatus,
   submitApplication,
 } from "../../controllers/applications/application.controller.js";
-import { requireAuth } from "../../middleware/auth.js";
+import { requireAuth, requirePermission } from "../../middleware/auth.js";
 import { resumeUpload } from "../../middleware/uploads/resumeupload.js";
 import { validate } from "../../middleware/validate.js";
 import {
@@ -27,7 +27,7 @@ publicRouter.post("/", submitLimiter, resumeUpload, validate(applicationSchema),
 
 const router = Router();
 
-router.use(requireAuth)
+router.use(requireAuth, requirePermission("careers"));
 
 router.get("/", listApplications);
 router.get("/:id", getApplication);

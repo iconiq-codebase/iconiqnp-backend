@@ -7,7 +7,7 @@ import {
   listTags,
   updateTag,
 } from "../../controllers/blogs/tag.controller.js";
-import { requireAuth } from "../../middleware/auth.js";
+import { requireAuth, requirePermission } from "../../middleware/auth.js";
 import { validate } from "../../middleware/validate.js";
 import { tagSchema } from "../../validators/blogs/tag.validator.js";
 
@@ -17,7 +17,7 @@ publicRouter.get("/", listPublicTags);
 
 const router = Router();
 
-router.use(requireAuth);
+router.use(requireAuth, requirePermission("blogs"));
 
 router.get("/", listTags);
 router.get("/:id", getTag);
