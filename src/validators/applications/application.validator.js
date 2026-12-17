@@ -13,7 +13,7 @@ export const applicationSchema = z.object({
     .string()
     .trim()
     .regex(/^\+?[0-9\s\-()]{7,20}$/, "Enter a valid phone number"),
-  cover_letter: z.string().trim().min(1).max(5000),
+  cover_letter: z.string().trim().max(5000).default(""),
 });
 
 export const applicationStatusSchema = z.object({
