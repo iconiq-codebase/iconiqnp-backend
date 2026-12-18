@@ -1,5 +1,6 @@
 import { pool } from "../../config/db.js";
 import { parseId } from "../../utils/parseId.js";
+import { deleteImage } from "../../utils/cloudinaryupload.js";
 
 async function findPartner(id) {
   const [rows] = await pool.query("SELECT * FROM partners WHERE id = ?", [id]);
@@ -64,6 +65,10 @@ export async function updatePartner(req, res) {
     [d.name, d.logo_url, d.logo_public_id, d.website_url, d.display_order, d.status, id]
   );
 
+  if (existing.logo_public_id && existing.logo_public_id !== d.logo_public_id) {
+    await deleteImage(existing.logo_public_id);
+  }
+
   const partner = await findPartner(id);
   res.json({ partner });
 }
@@ -89,5 +94,7 @@ export async function deletePartner(req, res) {
   if (!existing) return res.status(404).json({ message: "Partner not found" });
 
   await pool.query("DELETE FROM partners WHERE id = ?", [id]);
+  await deleteImage(existing.logo_public_id);
+
   res.json({ message: "Partner deleted" });
 }
