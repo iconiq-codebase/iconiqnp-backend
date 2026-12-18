@@ -17,10 +17,13 @@ const optionalEmail = z
   .optional()
   .transform((value) => value || null);
 
+const visibility = z.boolean().default(true);
+
 export const teamSchema = z.object({
   name: z.string().trim().min(1).max(100),
   position: z.string().trim().min(1).max(100),
   email: optionalEmail,
+  show_email: visibility,
   description: z
     .string()
     .trim()
@@ -35,9 +38,13 @@ export const teamSchema = z.object({
     .nullish()
     .transform((value) => value || null),
   facebook_url: optionalUrl,
+  show_facebook: visibility,
   instagram_url: optionalUrl,
+  show_instagram: visibility,
   linkedin_url: optionalUrl,
+  show_linkedin: visibility,
   twitter_url: optionalUrl,
+  show_twitter: visibility,
   display_order: z.coerce.number().int().min(0).default(0),
 });
 
