@@ -245,3 +245,6 @@ CREATE TABLE IF NOT EXISTS mail_queue (
 );
 
 INSERT IGNORE INTO popup_settings (id) VALUES (1);
+
+UPDATE services SET slug = 'brand-identity-design' WHERE slug = 'branding';
+UPDATE services SET slug = 'photography-creatives' WHERE slug = 'photography';

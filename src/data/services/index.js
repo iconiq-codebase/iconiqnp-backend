@@ -4,9 +4,9 @@ import digitalMarketing from "./digital-marketing.js";
 import paidAdsManagement from "./paid-ads-management.js";
 import socialMediaManagement from "./social-media-management.js";
 import contentMarketing from "./content-marketing.js";
-import branding from "./branding.js";
+import branding from "./brand-identity-design.js";
 import videoProduction from "./video-production.js";
-import photography from "./photography.js";
+import photography from "./photography-creatives.js";
 
 export const services = [
   webDevelopment,
