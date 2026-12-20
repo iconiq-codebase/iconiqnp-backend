@@ -9,7 +9,8 @@
     "start": "node src/server.js",
     "migrate": "node src/scripts/migrate.js",
     "seed": "node src/scripts/seed-admin.js",
-    "seed:services": "node src/scripts/seed-services.js"
+    "seed:services": "node src/scripts/seed-services.js",
+    "seed:blogs": "node src/scripts/seed-blogs.js"
   },
   "keywords": [],
   "author": "",
