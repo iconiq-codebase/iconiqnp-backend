@@ -1,4 +1,5 @@
 import { pool } from "../../config/db.js";
+import { deleteImage } from "../../utils/cloudinaryupload.js";
 
 async function findPhoto() {
   const [rows] = await pool.query(
@@ -14,6 +15,7 @@ export async function getGroupPhoto(req, res) {
 
 export async function updateGroupPhoto(req, res) {
   const { image_url, image_public_id } = req.body;
+  const existing = await findPhoto();
 
   await pool.query(
     `INSERT INTO team_settings (id, image_url, image_public_id)
@@ -23,6 +25,10 @@ export async function updateGroupPhoto(req, res) {
       image_public_id = VALUES(image_public_id)`,
     [image_url, image_public_id]
   );
+
+  if (existing.image_public_id && existing.image_public_id !== image_public_id) {
+    await deleteImage(existing.image_public_id);
+  }
 
   const photo = await findPhoto();
   res.json({ photo });

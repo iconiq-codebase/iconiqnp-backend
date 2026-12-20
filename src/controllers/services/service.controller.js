@@ -1,5 +1,6 @@
 import { pool } from "../../config/db.js";
 import { parseId } from "../../utils/parseId.js";
+import { deleteImage } from "../../utils/cloudinaryupload.js";
 
 const columns = [
   "slug",
@@ -38,9 +39,19 @@ const jsonColumns = [
   "faqs",
 ];
 
+const imageFields = ["icon_public_id", "image_public_id", "hero_image_public_id"];
+
 function toValues(d) {
   return columns.map((column) =>
     jsonColumns.includes(column) ? JSON.stringify(d[column]) : d[column]
+  );
+}
+
+async function removeOldImages(existing, next = {}) {
+  await Promise.all(
+    imageFields
+      .filter((field) => existing[field] && existing[field] !== next[field])
+      .map((field) => deleteImage(existing[field]))
   );
 }
 
@@ -102,6 +113,8 @@ export async function updateService(req, res) {
       [...toValues(req.body), id]
     );
 
+    await removeOldImages(existing, req.body);
+
     const service = await findService(id);
     res.json({ service });
   } catch (error) {
@@ -118,6 +131,8 @@ export async function deleteService(req, res) {
   if (!existing) return res.status(404).json({ message: "Service not found" });
 
   await pool.query("DELETE FROM services WHERE id = ?", [id]);
+  await removeOldImages(existing);
+
   res.json({ message: "Service deleted" });
 }
 

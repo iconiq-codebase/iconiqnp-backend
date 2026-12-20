@@ -1,4 +1,5 @@
 import { pool } from "../../config/db.js";
+import { deleteImage } from "../../utils/cloudinaryupload.js";
 
 function parseId(req, res) {
   const id = Number(req.params.id);
@@ -100,6 +101,10 @@ export async function updateMember(req, res) {
     [...memberValues(req.body), id]
   );
 
+  if (existing.image_public_id && existing.image_public_id !== req.body.image_public_id) {
+    await deleteImage(existing.image_public_id);
+  }
+
   const member = await findMember(id);
   res.json({ member });
 }
@@ -112,5 +117,7 @@ export async function deleteMember(req, res) {
   if (!existing) return res.status(404).json({ message: "Team member not found" });
 
   await pool.query("DELETE FROM teams WHERE id = ?", [id]);
+  await deleteImage(existing.image_public_id);
+
   res.json({ message: "Team member deleted" });
 }

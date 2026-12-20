@@ -1,6 +1,7 @@
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
 import {
+  deleteApplication,
   getApplication,
   getResumeUrl,
   listApplications,
@@ -16,14 +17,14 @@ import {
 } from "../../validators/applications/application.validator.js";
 
 const submitLimiter = rateLimit({
-    windowMs: 60 * 60 * 1000,
-    limit:10,
-    message:{message:"Too many submissions, try again later"},
-})
+  windowMs: 60 * 60 * 1000,
+  limit: 10,
+  message: { message: "Too many submissions, try again later" },
+});
 
 export const publicRouter = Router();
 
-publicRouter.post("/", submitLimiter, resumeUpload, validate(applicationSchema), submitApplication)
+publicRouter.post("/", submitLimiter, resumeUpload, validate(applicationSchema), submitApplication);
 
 const router = Router();
 
@@ -33,5 +34,6 @@ router.get("/", listApplications);
 router.get("/:id", getApplication);
 router.get("/:id/resume", getResumeUrl);
 router.patch("/:id/status", validate(applicationStatusSchema), setApplicationStatus);
+router.delete("/:id", deleteApplication);
 
 export default router;

@@ -1,4 +1,5 @@
 import { pool } from "../../config/db.js";
+import { deleteImage } from "../../utils/cloudinaryupload.js";
 import { parseId } from "../../utils/parseId.js";
 
 async function findReview(id) {
@@ -95,6 +96,10 @@ export async function updateReview(req, res) {
     ]
   );
 
+  if (existing.image_public_id && existing.image_public_id !== d.image_public_id) {
+    await deleteImage(existing.image_public_id);
+  }
+
   const review = await findReview(id);
   res.json({ review });
 }
@@ -120,5 +125,7 @@ export async function deleteReview(req, res) {
   if (!existing) return res.status(404).json({ message: "Review not found" });
 
   await pool.query("DELETE FROM reviews WHERE id = ?", [id]);
+  await deleteImage(existing.image_public_id);
+
   res.json({ message: "Review deleted" });
 }
