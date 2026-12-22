@@ -18,10 +18,6 @@ import blogRoutes, { publicRouter as publicBlogRoutes } from "./routes/blogs/blo
 import popupRoutes, { publicRouter as publicPopupRoutes } from "./routes/popups/popup.routes.js";
 import serviceRoutes, { publicRouter as publicServiceRoutes } from "./routes/services/service.routes.js";
 import usersRoutes from "./routes/users/users.routes.js";
-import { createRequire } from 'module';
-
-var require = createRequire(import.meta.url);
-var module = { exports: {} };
 
 const app = express();
 
