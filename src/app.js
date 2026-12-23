@@ -18,6 +18,7 @@ import blogRoutes, { publicRouter as publicBlogRoutes } from "./routes/blogs/blo
 import popupRoutes, { publicRouter as publicPopupRoutes } from "./routes/popups/popup.routes.js";
 import serviceRoutes, { publicRouter as publicServiceRoutes } from "./routes/services/service.routes.js";
 import usersRoutes from "./routes/users/users.routes.js";
+import dashboardRoutes from "./routes/dashboard/dashboard.routes.js";
 
 const app = express();
 
@@ -34,6 +35,8 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use("/api/auth", authRoutes);
+
+app.use("/api/admin/dashboard", dashboardRoutes);
 
 app.use("/api/admin/teams", teamRoutes);
 app.use("/api/teams", publicTeamRoutes);

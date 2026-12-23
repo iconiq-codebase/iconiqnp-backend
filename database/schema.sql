@@ -248,3 +248,21 @@ INSERT IGNORE INTO popup_settings (id) VALUES (1);
 
 UPDATE services SET slug = 'brand-identity-design' WHERE slug = 'branding';
 UPDATE services SET slug = 'photography-creatives' WHERE slug = 'photography';
+
+CREATE TABLE IF NOT EXISTS site_settings (
+  id TINYINT UNSIGNED PRIMARY KEY,
+  site_name VARCHAR(150) NULL,
+  logo_url VARCHAR(500) NULL,
+  logo_public_id VARCHAR(255) NULL,
+  footer_text VARCHAR(500) NULL,
+  phones JSON NULL,
+  email VARCHAR(150) NULL,
+  address VARCHAR(255) NULL,
+  map_url TEXT NULL,
+  facebook_url VARCHAR(500) NULL,
+  instagram_url VARCHAR(500) NULL,
+  linkedin_url VARCHAR(500) NULL,
+  tiktok_url VARCHAR(500) NULL,
+  whatsapp VARCHAR(50) NULL,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
