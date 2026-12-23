@@ -17,6 +17,7 @@ import tagRoutes, { publicRouter as publicTagRoutes } from "./routes/blogs/tag.r
 import blogRoutes, { publicRouter as publicBlogRoutes } from "./routes/blogs/blog.routes.js";
 import popupRoutes, { publicRouter as publicPopupRoutes } from "./routes/popups/popup.routes.js";
 import serviceRoutes, { publicRouter as publicServiceRoutes } from "./routes/services/service.routes.js";
+import settingsRoutes, { publicRouter as publicSettingsRoutes } from "./routes/settings/settings.routes.js";
 import usersRoutes from "./routes/users/users.routes.js";
 import dashboardRoutes from "./routes/dashboard/dashboard.routes.js";
 
@@ -75,6 +76,9 @@ app.use("/api/popups", publicPopupRoutes);
 
 app.use("/api/admin/services", serviceRoutes);
 app.use("/api/services", publicServiceRoutes);
+
+app.use("/api/admin/settings", settingsRoutes);
+app.use("/api/settings", publicSettingsRoutes);
 
 app.use("/api/admin/users", usersRoutes);
 
