@@ -7,4 +7,5 @@ export const FOLDERS = {
   partners: "iconiqnp/partners",
   popups: "iconiqnp/popups",
   services: "iconiqnp/services",
+  settings: "iconiqnp/settings",
 };

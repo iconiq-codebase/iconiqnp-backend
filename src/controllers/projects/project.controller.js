@@ -1,6 +1,7 @@
 import { pool } from "../../config/db.js";
 import { parseId } from "../../utils/parseId.js";
 import { uniqueSlug } from "../../utils/slug.js";
+import { deleteImage } from "../../utils/cloudinaryupload.js";
 
 async function findProject(id) {
   const [rows] = await pool.query("SELECT * FROM projects WHERE id = ?", [id]);
@@ -87,6 +88,10 @@ export async function updateProject(req, res) {
     ]
   );
 
+  if (existing.image_public_id && existing.image_public_id !== d.image_public_id) {
+    await deleteImage(existing.image_public_id);
+  }
+
   const project = await findProject(id);
   res.json({ project });
 }
@@ -112,6 +117,8 @@ export async function deleteProject(req, res) {
   if (!existing) return res.status(404).json({ message: "Project not found" });
 
   await pool.query("DELETE FROM projects WHERE id = ?", [id]);
+  await deleteImage(existing.image_public_id);
+
   res.json({ message: "Project deleted" });
 }
 

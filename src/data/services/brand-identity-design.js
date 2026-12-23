@@ -1,7 +1,7 @@
 import { c, f, p } from "./helpers.js";
 
 export default {
-  slug: "branding",
+  slug: "brand-identity-design",
   title: "Branding",
   category: "create",
   short_description:

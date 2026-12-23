@@ -10,10 +10,10 @@ export function uploadBuffer(buffer, folder, options = {}) {
   });
 }
 
-export async function deleteImage(publicId) {
+export async function deleteImage(publicId, options = {}) {
   if (!publicId) return;
   try {
-    await cloudinary.uploader.destroy(publicId, { invalidate: true });
+    await cloudinary.uploader.destroy(publicId, { invalidate: true, ...options });
   } catch (error) {
     console.error("Cloudinary delete failed:", publicId, error.message);
   }

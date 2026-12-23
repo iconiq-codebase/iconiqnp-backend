@@ -2,7 +2,7 @@ import cloudinary from "../../config/cloudinary/cloudinary.js";
 import { FOLDERS } from "../../config/cloudinary/cloudinaryfolders.js";
 import { pool } from "../../config/db.js";
 import { buildApplicationEmail } from "../../utils/applicationemails.js";
-import { uploadBuffer } from "../../utils/cloudinaryupload.js";
+import { deleteImage, uploadBuffer } from "../../utils/cloudinaryupload.js";
 import { sendMail } from "../../utils/mailer.js";
 import { parseId } from "../../utils/parseId.js";
 
@@ -163,4 +163,17 @@ export async function getResumeUrl(req, res) {
   });
 
   res.json({ url, filename: application.resume_name });
+}
+
+export async function deleteApplication(req, res) {
+  const id = parseId(req, res);
+  if (!id) return;
+
+  const existing = await findApplication(id);
+  if (!existing) return res.status(404).json({ message: "Application not found" });
+
+  await pool.query("DELETE FROM applications WHERE id = ?", [id]);
+  await deleteImage(existing.resume_key, { resource_type: "image", type: "authenticated" });
+
+  res.json({ message: "Application deleted" });
 }

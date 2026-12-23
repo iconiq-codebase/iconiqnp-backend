@@ -1,7 +1,7 @@
 import { c, f, p } from "./helpers.js";
 
 export default {
-  slug: "photography",
+  slug: "photography-creatives",
   title: "Photography",
   category: "create",
   short_description:

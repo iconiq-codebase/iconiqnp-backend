@@ -1,5 +1,6 @@
 import { pool } from "../../config/db.js";
 import { cleanHtml } from "../../utils/cleanHtml.js";
+import { deleteImage } from "../../utils/cloudinaryupload.js";
 import { parseId } from "../../utils/parseId.js";
 import { uniqueSlug } from "../../utils/slug.js";
 
@@ -226,6 +227,13 @@ export async function updateBlog(req, res) {
     conn.release();
   }
 
+  if (
+    existing.featured_image_public_id &&
+    existing.featured_image_public_id !== d.featured_image_public_id
+  ) {
+    await deleteImage(existing.featured_image_public_id);
+  }
+
   const blog = await findBlog(id);
   res.json({ blog });
 }
@@ -258,6 +266,8 @@ export async function deleteBlog(req, res) {
   if (!existing) return res.status(404).json({ message: "Blog not found" });
 
   await pool.query("DELETE FROM blogs WHERE id = ?", [id]);
+  await deleteImage(existing.featured_image_public_id);
+
   res.json({ message: "Blog deleted" });
 }
 
