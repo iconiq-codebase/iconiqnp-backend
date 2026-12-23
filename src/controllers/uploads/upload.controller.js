@@ -2,7 +2,7 @@ import { FOLDERS } from "../../config/cloudinary/cloudinaryfolders.js";
 import { pool } from "../../config/db.js";
 import { deleteImage, uploadBuffer } from "../../utils/cloudinaryupload.js";
 
-const imageTypes = ["team_members", "projects", "blogs", "reviews", "partners", "popups", "services"];
+const imageTypes = ["team_members", "projects", "blogs", "reviews", "partners", "popups", "services", "settings"];
 
 const referenceQuery = `
   SELECT 1 FROM teams WHERE image_public_id = ?
@@ -14,6 +14,7 @@ const referenceQuery = `
   UNION ALL SELECT 1 FROM popup_slides WHERE image_public_id = ?
   UNION ALL SELECT 1 FROM services
     WHERE icon_public_id = ? OR image_public_id = ? OR hero_image_public_id = ?
+  UNION ALL SELECT 1 FROM site_settings WHERE logo_public_id = ?
   LIMIT 1`;
 
 export async function uploadImage(req, res, next) {
@@ -48,7 +49,7 @@ export async function discardImage(req, res) {
     return res.status(400).json({ message: "Invalid image id" });
   }
 
-  const [rows] = await pool.query(referenceQuery, Array(10).fill(publicId));
+  const [rows] = await pool.query(referenceQuery, Array(11).fill(publicId));
 
   if (rows.length > 0) {
     return res.json({ message: "Image is in use, not deleted" });

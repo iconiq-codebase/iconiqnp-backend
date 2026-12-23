@@ -27,19 +27,24 @@ const optionalEmail = z
   .optional()
   .transform((value) => value || null);
 
-const optionalMapUrl = z
-  .union([
-    z
-      .string()
-      .trim()
-      .max(2000)
-      .url()
-      .startsWith("https://www.google.com/maps/embed", "Paste the Google Maps embed URL"),
-    z.literal(""),
-    z.null(),
-  ])
-  .optional()
-  .transform((value) => value || null);
+function extractMapUrl(value) {
+  if (typeof value !== "string") return value;
+  const match = value.match(/src=["']([^"']+)["']/);
+  return (match ? match[1] : value).trim();
+}
+
+const optionalMapUrl = z.preprocess(
+  extractMapUrl,
+  z
+    .string()
+    .max(2000)
+    .refine(
+      (value) => !value || value.startsWith("https://www.google.com/maps/embed"),
+      "In Google Maps, use Share > Embed a map > Copy HTML, then paste it here"
+    )
+    .nullish()
+    .transform((value) => value || null)
+);
 
 const phoneList = z
   .array(z.string().trim().max(50))
