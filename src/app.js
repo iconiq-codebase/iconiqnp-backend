@@ -23,6 +23,9 @@ import dashboardRoutes from "./routes/dashboard/dashboard.routes.js";
 
 const app = express();
 
+// Render terminates the public connection at one trusted reverse proxy.
+app.set("trust proxy", process.env.NODE_ENV === "production" ? 1 : false);
+
 app.use(helmet());
 app.use(
   cors({
@@ -34,6 +37,10 @@ app.use(
 app.use("/api/admin/blogs", express.json({ limit: "2mb" }));
 app.use(express.json());
 app.use(cookieParser());
+
+app.get("/api/health", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
 
 app.use("/api/auth", authRoutes);
 

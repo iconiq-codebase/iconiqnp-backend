@@ -1,0 +1,25 @@
+name: Keep Render backend awake outside Nepal quiet hours
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping backend unless it is 12 AM–4 AM in Nepal
+        env:
+          HEALTH_URL: https://iconiqnp-backend.onrender.com/api/health
+        run: |
+          hour=$(TZ=Asia/Kathmandu date +%H)
+          if [ "$hour" -ge 0 ] && [ "$hour" -lt 4 ]; then
+            echo "Nepal quiet hours ($hour:00); skipping the keep-awake request."
+            exit 0
+          fi
+
+          curl --fail --silent --show-error --max-time 60 "$HEALTH_URL"
