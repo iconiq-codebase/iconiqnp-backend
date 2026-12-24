@@ -4,6 +4,14 @@ import {pool} from  "../config/db.js"
 
 const { ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD} = process.env
 
+const [supers] = await pool.query("SELECT id FROM admins WHERE is_super = 1 LIMIT 1")
+
+if (supers.length > 0){
+    console.log("Super admin already exists.");
+    await pool.end();
+    process.exit(0);
+}
+
 if(!ADMIN_NAME || !ADMIN_EMAIL || !ADMIN_PASSWORD) {
     console.error("Set ADMIN_NAME, ADMIN_EMAIL and ADMIN_PASSWORD in .env")
     process.exit(1);

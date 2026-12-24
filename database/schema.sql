@@ -101,6 +101,8 @@ CREATE TABLE IF NOT EXISTS contact_inquiries (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
   email VARCHAR(255) NOT NULL,
+  phone VARCHAR(30) NULL,
+  service VARCHAR(150) NULL,
   message TEXT NOT NULL,
   status ENUM('new','read','replied') NOT NULL DEFAULT 'new',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

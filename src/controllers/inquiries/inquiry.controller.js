@@ -1,6 +1,6 @@
 import { pool } from "../../config/db.js";
 import { parseId } from "../../utils/parseId.js";
-import { sendInquiryMail } from "../../utils/inquiryMail.js";
+import { sendInquiryMail, sendInquiryStatusMail } from "../../utils/inquiryMail.js";
 
 const statuses = ["new", "read", "replied"];
 
@@ -13,8 +13,8 @@ export async function submitInquiry(req, res) {
   const d = req.body;
 
   await pool.query(
-    "INSERT INTO contact_inquiries (name, email, message) VALUES (?, ?, ?)",
-    [d.name, d.email, d.message]
+    "INSERT INTO contact_inquiries (name, email, phone, service, message) VALUES (?, ?, ?, ?, ?)",
+    [d.name, d.email, d.phone, d.service, d.message]
   );
 
   res.status(201).json({ message: "Message sent" });
@@ -54,10 +54,35 @@ export async function setInquiryStatus(req, res) {
   const existing = await findInquiry(id);
   if (!existing) return res.status(404).json({ message: "Inquiry not found" });
 
-  await pool.query("UPDATE contact_inquiries SET status = ? WHERE id = ?", [req.body.status, id]);
+  const { status } = req.body;
+  let leftNew = false;
+
+  if (status !== "new") {
+    const [result] = await pool.query(
+      "UPDATE contact_inquiries SET status = ? WHERE id = ? AND status = 'new'",
+      [status, id]
+    );
+    leftNew = result.affectedRows === 1;
+  }
+
+  if (!leftNew) {
+    await pool.query("UPDATE contact_inquiries SET status = ? WHERE id = ?", [status, id]);
+  }
 
   const inquiry = await findInquiry(id);
-  res.json({ inquiry });
+  let email = null;
+
+  if (leftNew) {
+    try {
+      await sendInquiryStatusMail(inquiry, status);
+      email = "ok";
+    } catch (error) {
+      console.error("Inquiry status email failed:", error.message);
+      email = "failed";
+    }
+  }
+
+  res.json({ inquiry, email });
 }
 
 export async function deleteInquiry(req, res) {

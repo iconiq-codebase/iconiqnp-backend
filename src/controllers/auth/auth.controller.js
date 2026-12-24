@@ -22,6 +22,15 @@ const toAdmin = (row) => {
     }
 }
 
+const checkPassword = async (id,password) => {
+    const [rows] = await pool.query(
+        "SELECT password_hash FROM admins WHERE id = ?",
+        [id]
+    )
+
+    return Boolean(rows[0]) && bcrypt.compare(password,rows[0].password_hash)
+}
+
 export async function login(req,res){
     const {email,password} = req.body;
 
@@ -54,4 +63,38 @@ export function me(req,res){
 export function logout(req,res){
     res.clearCookie("token",cookieOptions);
     res.json({message:"Logged Out"});
+}
+
+export async function changeEmail(req,res){
+    const {email,current_password} = req.body;
+    const {id} = req.admin
+
+    if(!(await checkPassword(id,current_password))) {
+        return res.status(400).json({message:"Current password is incorrect"});
+    }
+
+    const [rows] = await pool.query(
+        "SELECT id FROM admins WHERE email = ? AND id <> ?",
+        [email,id]
+    )
+
+    if(rows.length > 0) {
+        return res.status(409).json({message:"Email is already in use"});
+    }
+
+    await pool.query("UPDATE admins SET email = ? WHERE id = ?", [email,id])
+    res.json({message:"Email updated", admin:{...req.admin,email}})
+}
+
+export async function changePassword(req,res){
+    const {current_password,new_password} = req.body;
+    const {id} = req.admin
+
+    if(!(await checkPassword(id,current_password))) {
+        return res.status(400).json({message:"Current password is incorrect"});
+    }
+
+    const passwordHash = await bcrypt.hash(new_password,12)
+    await pool.query("UPDATE admins SET password_hash = ? WHERE id = ?", [passwordHash,id])
+    res.json({message:"Password updated"})
 }

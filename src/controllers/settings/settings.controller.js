@@ -41,13 +41,7 @@ async function findSettings() {
 }
 
 function withDefaults(row) {
-  const settings = { ...row };
-
-  for (const [key, value] of Object.entries(defaults)) {
-    if (!settings[key] || settings[key].length === 0) settings[key] = value;
-  }
-
-  return settings;
+  return row ?? { ...defaults };
 }
 
 export async function getSettings(req, res) {
