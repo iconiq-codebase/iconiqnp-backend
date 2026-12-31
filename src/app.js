@@ -20,10 +20,6 @@ import serviceRoutes, { publicRouter as publicServiceRoutes } from "./routes/ser
 import settingsRoutes, { publicRouter as publicSettingsRoutes } from "./routes/settings/settings.routes.js";
 import usersRoutes from "./routes/users/users.routes.js";
 import dashboardRoutes from "./routes/dashboard/dashboard.routes.js";
-import { createRequire } from 'module';
-
-var require = createRequire(import.meta.url);
-var module = { exports: {} };
 
 const app = express();
 
