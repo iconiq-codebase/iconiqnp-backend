@@ -138,7 +138,7 @@ export async function deleteService(req, res) {
 
 export async function listPublicServices(req, res) {
   const [rows] = await pool.query(
-    `SELECT id, slug, title, category, short_description, chips, footer_line, icon_key, icon_url, image_url, display_order
+    `SELECT id, slug, title, category, short_description, chips, footer_line, icon_key, icon_url, image_url, hero_image_url, display_order
      FROM services ORDER BY display_order ASC, id ASC`
   );
   res.json({ services: rows });
